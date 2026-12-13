@@ -1,0 +1,4 @@
+# One clone URL per line. Copy this file to repos.txt (which stays local and
+# unpublished) and list your own repositories. Each one clones into ~/code/<name>.
+git@github.com:skunkyard/skunkyard.git
+git@github.com:you/your-project.git

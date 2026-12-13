@@ -1,0 +1,12 @@
+# Ignore everything; every project in here is its own repository.
+/*
+# Then publish only the workspace's own files.
+!/.gitignore
+!/CLAUDE.md
+!/README.md
+!/LICENSE
+!/repos.example.txt
+!/statusline.sh
+!/scratch/
+/scratch/*
+!/scratch/README.md
