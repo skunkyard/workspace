@@ -54,7 +54,7 @@ history, and visibility, and this repository never sees them.
    "statusLine": { "type": "command", "command": "sh ~/code/statusline.sh" }
    ```
 
-   It needs `jq`.
+   It needs `jq`, and runs on macOS and Linux.
 
 ## Which instructions Claude Code reads
 

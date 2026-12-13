@@ -10,7 +10,7 @@ get() { echo "$input" | jq -r "$1 // empty"; }
 
 model=$(get '.model.display_name')
 dir=$(get '.workspace.current_dir')
-branch=$(git -C "$dir" --no-optional-locks symbolic-ref --short HEAD 2>/dev/null)
+branch=$([ -n "$dir" ] && git -C "$dir" --no-optional-locks symbolic-ref --short HEAD 2>/dev/null)
 name=$(get '.session_name')
 goal_file="$HOME/.claude/session-goals/$(get '.session_id')"
 goal=$([ -f "$goal_file" ] && head -n 1 "$goal_file")
@@ -36,8 +36,9 @@ left() {
   used=$(get ".rate_limits.$1.used_percentage")
   at=$(get ".rate_limits.$1.resets_at")
   [ -z "$used" ] && return
-  printf '%s: %.0f%% left (resets %s)' "$2" "$(echo "100 - $used" | bc)" \
-    "$(date -r "$at" "$3" | tr '[:upper:]' '[:lower:]' | tr -s ' ')"
+  # date -r is macOS; date -d is Linux.
+  when=$({ date -r "$at" "$3" 2>/dev/null || date -d "@$at" "$3"; } | tr '[:upper:]' '[:lower:]' | tr -s ' ' | sed 's/^ //')
+  awk -v u="$used" -v n="$2" -v w="$when" 'BEGIN { printf "%s: %.0f%% left (resets %s)", n, 100 - u, w }'
 }
 five=$(left five_hour 5h '+%l:%M%p')
 week=$(left seven_day week '+%a %l:%M%p')
