@@ -36,8 +36,8 @@ left() {
   used=$(get ".rate_limits.$1.used_percentage")
   at=$(get ".rate_limits.$1.resets_at")
   [ -z "$used" ] && return
-  # date -r is macOS; date -d is Linux.
-  when=$({ date -r "$at" "$3" 2>/dev/null || date -d "@$at" "$3"; } | tr '[:upper:]' '[:lower:]' | tr -s ' ' | sed 's/^ //')
+  # date -d is Linux; date -r is macOS (on Linux, -r reads a file).
+  when=$({ date -d "@$at" "$3" 2>/dev/null || date -r "$at" "$3"; } | tr '[:upper:]' '[:lower:]' | tr -s ' ' | sed 's/^ //')
   awk -v u="$used" -v n="$2" -v w="$when" 'BEGIN { printf "%s: %.0f%% left (resets %s)", n, 100 - u, w }'
 }
 five=$(left five_hour 5h '+%l:%M%p')

@@ -7,7 +7,7 @@ project's rules win.
 ## Layout
 
 - `~/code` is the workspace repository. It tracks only the files its `.gitignore`
-  un-ignores: this file, `README.md`, `LICENSE`, `repos.example.txt`, `statusline.sh`, and
+  un-ignores: this file, `.gitignore`, `README.md`, `LICENSE`, `repos.example.txt`, `statusline.sh`, and
   `scratch/README.md`.
 - Every other folder in `~/code` is an independent git repository with its own
   remote, rules, and visibility. None is a submodule.
