@@ -1,6 +1,6 @@
 #!/bin/sh
 # Claude Code status line, four lines:
-#   model · folder (branch)
+#   model · full path · repo:name branch:name
 #   session name · goal
 #   context used · tokens in / out
 #   5-hour and 7-day usage left, with reset times
@@ -16,8 +16,9 @@ goal_file="$HOME/.claude/session-goals/$(get '.session_id')"
 goal=$([ -f "$goal_file" ] && head -n 1 "$goal_file")
 
 # Line 1: where you are.
-printf '%s · %s' "${model:-Claude}" "$(basename "$dir")"
-[ -n "$branch" ] && printf ' (%s)' "$branch"
+printf '%s · %s' "${model:-Claude}" "$dir"
+repo=$([ -n "$dir" ] && git -C "$dir" rev-parse --show-toplevel 2>/dev/null)
+[ -n "$repo" ] && printf ' · repo:%s branch:%s' "$(basename "$repo")" "${branch:-detached}"
 printf '\n'
 
 # Line 2: what this session is for.
